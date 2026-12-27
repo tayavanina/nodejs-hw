@@ -4,7 +4,6 @@ export const errorHandler = (err, req, res, next) => {
     return res.status(err.status).json({ message: err.message || err.name });
   }
   res.status(500).json({
-    message: 'Internal Server Error',
-    error: err.message,
+    message: err.message,
   });
 };
